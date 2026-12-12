@@ -10,7 +10,7 @@ Collection page: https://snowglobe-nft.vercel.app/ (preview until contracts depl
 - Tiers by ID: Common Village 1–1,111 · Uncommon Pine Forest 1,112–1,666 ·
   Rare Cozy Cabin 1,667–1,999 · Epic Aurora Night 2,000–2,154 ·
   Legendary Golden Globe 2,155–2,222.
-- Mint opens soon (date to be announced). No reveal — IDs mint in order.
+- Mint opens 12 Dec 2026, 13:00 UTC (scheduled). No reveal — IDs mint in order.
 
 ## Price ladder (per wallet)
 

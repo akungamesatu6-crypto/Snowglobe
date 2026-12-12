@@ -86,7 +86,7 @@ async function refreshLiveStats() {
       $("mintStatus").textContent = "Sold out — 2,222 / 2,222 minted.";
     } else {
       btn.disabled = true;
-      btn.textContent = "Mint opens soon";
+      btn.textContent = "Mint opens 12 Dec · 13:00 UTC";
       $("mintStatus").textContent = "Mint not open yet.";
     }
   } catch (e) {
@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $("copyLinkBtn2").addEventListener("click", copyPageLink);
   $("mintBtn").addEventListener("click", function () {
     if (!CONFIG.NFT_ADDRESS) {
-      toast("Preview — contracts not deployed yet. Mint opens soon.");
+      toast("Preview — mint opens 12 Dec, 13:00 UTC.");
     } else {
       copyText($("agentPrompt").textContent, "Agent prompt copied — paste it to your agent to mint.");
     }
