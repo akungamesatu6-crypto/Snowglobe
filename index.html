@@ -6,403 +6,481 @@
 <title>SNOWGLOBE — A winter, kept forever | BNB Chain snow-globe NFTs</title>
 <meta name="description" content="SNOWGLOBE is a 2,222-piece snow-globe diorama NFT collection on BNB Chain. First mint FREE with a Binance Agent ID. Mint opens soon.">
 <link rel="icon" href="assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#060d24; --bg2:#0a1430; --card:#0e1a3d; --card2:#12224f;
-  --gold:#f5c542; --gold2:#ffd97a; --snow:#eef2ff; --muted:#93a5cf;
-  --line:#22336b; --green:#2dd4a8; --red:#ff8f8f; --ice:#7dd3fc;
-  --teal:#2dd4bf; --violet:#a78bfa; --rose:#fb7185; --amber:#fbbf24;
+  --paper:#fbfdff; --paper2:#f2f7fc; --ink:#0b1e3a; --ink2:#33507c; --muted:#6b82a6;
+  --ice:#0e7fb8; --ice-soft:#dff2fb; --gold:#b8860b; --gold-soft:#fdf3d8;
+  --line:#dbe7f3; --green:#0c7a55; --red:#b3261e;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--snow);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
-a{color:var(--gold2)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
 img{max-width:100%;display:block}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-/* preview banner */
-.preview-banner{position:sticky;top:0;z-index:60;background:#3a2a00;color:#ffe9a8;text-align:center;font-size:13px;padding:8px 12px;border-bottom:1px solid #6b5310}
-.preview-banner b{color:#fff}
+a{color:var(--ice)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+::selection{background:var(--ice-soft)}
+/* preview ribbon */
+.preview-banner{position:sticky;top:0;z-index:60;background:var(--ink);color:#dcebfb;text-align:center;font-size:12.5px;letter-spacing:.04em;padding:8px 12px}
+.preview-banner b{color:#ffd97a;letter-spacing:.14em}
 /* header */
-header.site{position:sticky;top:33px;z-index:50;background:rgba(6,13,36,.92);backdrop-filter:blur(6px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--ice),var(--gold),var(--violet)) 1}
+header.site{position:sticky;top:33px;z-index:50;background:rgba(251,253,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
-.logo{font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--snow);text-decoration:none}
-.logo span{color:var(--gold)}
-/* hamburger + slide-in menu */
-.burger{background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--snow);font-size:21px;line-height:1;width:44px;height:44px;min-width:44px;cursor:pointer;flex:none}
-.navback{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:none}
+.logo{font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:.06em;color:var(--ink);text-decoration:none}
+.logo em{font-style:normal;color:var(--ice)}
+.head-tag{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;display:none}
+@media(min-width:640px){.head-tag{display:block}}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;font-weight:700;border:1px solid var(--ink);border-radius:999px;padding:11px 24px;font-size:15px;cursor:pointer;text-decoration:none;min-height:44px;font-family:var(--sans)}
+.btn:hover{background:var(--ice);border-color:var(--ice)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink2)}
+.btn.ghost:hover{background:var(--ice-soft);border-color:var(--ice)}
+.btn.small{padding:8px 18px;font-size:13.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.burger{background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:20px;line-height:1;width:44px;height:44px;min-width:44px;cursor:pointer}
+.navback{position:fixed;inset:0;background:rgba(11,30,58,.45);z-index:70;display:none}
 .navback.open{display:block}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:#0a1430;border-left:1px solid var(--line);z-index:80;padding:18px 14px;display:none;flex-direction:column;gap:2px;overflow-y:auto;color:var(--snow)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;border-left:1px solid var(--line);z-index:80;padding:20px 18px;display:none;flex-direction:column;gap:2px;overflow-y:auto}
 .drawer.open{display:flex}
-.drawer .navhead{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 12px}
-.drawer .navhead b{font-family:Georgia,serif;letter-spacing:.12em;font-size:18px}
-.navclose{background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--snow);font-size:18px;width:44px;height:44px;cursor:pointer;flex:none}
-.drawer a{color:var(--snow);text-decoration:none;font-weight:700;padding:13px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
-.drawer a:hover{background:var(--card2)}
-.drawer a.sub{color:var(--muted);font-weight:600}
-.btn{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;border:0;border-radius:999px;padding:11px 22px;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
-.btn:hover{background:var(--gold2)}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
-.btn.small{padding:8px 16px;font-size:13px}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-.btn-block{display:block;width:100%}
-.hero .copy .btn.ghost{margin-left:8px}
-#copyLinkBtn{margin-left:8px}
-@media(max-width:520px){
-  .hero .copy .btn{display:block;width:100%;margin-left:0;margin-top:10px}
-  #copyPromptBtn,#copyLinkBtn{display:block;width:100%;margin-left:0;margin-top:10px}
-}
-/* hero */
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#081233,#060d24)}
-.hero img.hero-img{width:100%;height:min(80vw,540px);object-fit:cover;object-position:center 32%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,13,36,0) 42%,rgba(6,13,36,.6) 74%,var(--bg) 100%)}
-.hero .copy{position:relative;margin-top:-150px;padding-bottom:84px}
-.hero h1{font-size:clamp(34px,8.5vw,60px);letter-spacing:.05em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.65)}
-.hero h1 span{color:var(--gold)}
-.tagline{font-family:Georgia,serif;font-style:italic;font-size:clamp(17px,4.5vw,22px);color:var(--gold2);margin:.2em 0 .8em}
-.hero p.lede{max-width:620px;color:#dbe4ff}
-.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.pill{border:1px solid var(--line);background:rgba(14,26,61,.85);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--snow)}
-.pill b{color:var(--gold)}
-/* sections */
-section{padding:44px 0 8px}
-section h2{font-size:clamp(26px,6vw,34px);color:var(--snow)}
-section h2 span{color:var(--gold)}
-#how h2 span{color:var(--amber)}
-#gallery h2 span{color:var(--ice)}
-#rarity h2 span{color:var(--rose)}
-#special h2 span{color:var(--violet)}
-#token h2 span{color:var(--teal)}
-#market h2 span{color:var(--ice)}
-#faq h2 span{color:var(--amber)}
-.sub{color:var(--muted);margin-top:-.2em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(0,0,0,.35)}
-.card h3{color:var(--gold2);font-size:20px}
-#special .card{background:linear-gradient(180deg,#241a4d,#141033);border-color:#5b4bc4;color:#eef0ff}
-#special .card .note{color:#c7cdea}
-#special .card h3{color:#d6c8ff}
-/* status visual — snowfall dome meter */
-.status-grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.status-grid{grid-template-columns:1.1fr .9fr}}
-.dome-card{background:linear-gradient(180deg,#0d1c46,#081233);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;box-shadow:0 0 0 1px rgba(245,197,66,.25),0 0 40px rgba(125,211,252,.1)}
-.dome-card .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.dome{position:relative;width:min(280px,78vw);aspect-ratio:1/1;margin:14px auto 0;border:2px solid rgba(190,220,255,.45);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 26%,#1d3478 0%,#10215a 58%,#0a173f 100%);box-shadow:inset 0 0 60px rgba(125,211,252,.18),0 10px 34px rgba(0,0,0,.45)}
-.dome .fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,rgba(238,242,255,.95),rgba(191,219,254,.9));transition:height 1s ease}
-.dome .flake{position:absolute;top:-4%;color:#fff;opacity:.85;animation:snowfall linear infinite;pointer-events:none}
-@keyframes snowfall{0%{transform:translateY(0) translateX(0)}100%{transform:translateY(300px) translateX(14px)}}
-.dome .count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px}
-.dome .count .big{font-family:Georgia,serif;font-size:40px;color:var(--gold);line-height:1;text-shadow:0 2px 16px rgba(0,0,0,.6)}
-.dome .count .note{color:#c9d6f5;margin-top:6px}
-.dome-base{width:min(320px,86vw);height:26px;margin:-6px auto 0;background:linear-gradient(180deg,#3a2a12,#241a08);border:1px solid rgba(245,197,66,.55);border-radius:6px 6px 14px 14px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
-.dome-card .row{display:flex;justify-content:center;gap:26px;margin-top:16px}
-.dome-card .row b{display:block;font-size:22px;color:#fff}
-.dome-card .row span{font-size:12px;color:var(--muted)}
-.note{font-size:13px;color:var(--muted)}
-.note b{color:var(--gold2)}
-/* steps */
-.steps{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:18px;box-shadow:0 2px 14px rgba(0,0,0,.3)}
-.step:nth-child(1){border-top-color:var(--gold)}
-.step:nth-child(2){border-top-color:var(--teal)}
-.step:nth-child(3){border-top-color:var(--violet)}
-.step .n{font-family:Georgia,serif;font-size:28px;color:var(--gold)}
-.step:nth-child(2) .n{color:var(--teal)}
-.step:nth-child(3) .n{color:var(--violet)}
-.step h3{margin:.2em 0}
-/* gallery — the shelf: globes in a row on a wooden plank */
-.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 6px 0;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,transparent calc(100% - 34px),#2b1e0c calc(100% - 34px),#1c1306 100%);border-radius:16px;border:1px solid var(--line)}
-.globe-item{flex:0 0 62%;scroll-snap-align:center;text-align:center;padding-bottom:16px}
-@media(min-width:640px){.globe-item{flex-basis:31%}}
-.globe-item .orb{width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:2px solid rgba(190,220,255,.4);box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 0 40px rgba(125,211,252,.15)}
-.globe-item .orb img{width:100%;height:100%;object-fit:cover}
-.globe-item .stand{width:58%;height:18px;margin:-4px auto 0;background:linear-gradient(180deg,#3a2a12,#241a08);border:1px solid rgba(245,197,66,.5);border-radius:4px 4px 10px 10px}
-.globe-item .cap{padding:10px 6px 0}
-.globe-item .cap b{display:block;font-size:16px}
-.globe-item .cap span{font-size:13px;color:var(--muted)}
-.tier-tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 8px;margin-bottom:6px}
-.tier-tag.t-common{border-color:var(--ice);color:var(--ice)}
-.tier-tag.t-uncommon{border-color:var(--teal);color:var(--teal)}
-.tier-tag.t-rare{border-color:var(--amber);color:var(--amber)}
-.tier-tag.t-epic{border-color:var(--violet);color:var(--violet)}
-.tier-tag.t-legend{border-color:var(--gold);color:var(--gold);background:rgba(245,197,66,.12)}
-/* rarity table */
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-td.num,th.num{text-align:right}
-tr.legend td{color:var(--gold2)}
-tr.r-common td:first-child{color:var(--ice)}
-tr.r-uncommon td:first-child{color:var(--teal)}
-tr.r-rare td:first-child{color:var(--amber)}
-tr.r-epic td:first-child{color:var(--violet)}
-/* mint panel */
-.mint-panel{background:linear-gradient(180deg,#10215a,#0a173f);border:1px solid var(--gold);border-radius:20px;padding:22px}
-#mint h2{color:#fff}
-#mint h2 span{color:var(--gold2)}
-#mint .sub{color:#b8c4de}
-#mint .note{color:#b8c4de}
-#mint .note b{color:var(--gold2)}
-.price-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
-@media(min-width:640px){.price-rows{grid-template-columns:repeat(3,1fr)}}
-.price-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
-.price-row b{display:block;color:var(--gold)}
-.price-row.free{border-color:var(--green)}
-.price-row.free b{color:var(--green)}
-.prompt-box{background:#050b20;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;color:#dbe4ff;margin:10px 0}
-.checker{display:flex;gap:8px;margin:10px 0}
-.checker input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--snow);padding:11px 12px;font-size:14px}
-.checker input::placeholder{color:var(--muted)}
-.result{font-size:14px;border-radius:10px;padding:10px 12px;margin-top:8px;display:none}
-.result.ok{display:block;background:#0d2b1a;border:1px solid #2c6b45;color:#7ee2a8}
-.result.no{display:block;background:#2b1414;border:1px solid #6b2c2c;color:var(--red)}
-.result.err{display:block;background:#2b2410;border:1px solid #6b5310;color:#ffe9a8}
-/* token / market */
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}
-.kv div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.kv b{display:block;color:var(--gold);font-size:16px}
-#token .kv b{color:var(--teal)}
-#token .kv div{border-color:rgba(45,212,191,.35)}
-#market .card{border-color:rgba(125,211,252,.4)}
-#market .card h3{color:var(--ice)}
-/* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-summary{cursor:pointer;font-weight:700;color:var(--snow)}
-details p{color:var(--muted);margin:.6em 0 0}
-/* contracts */
-.addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
-.tbd{color:var(--gold2);font-weight:700}
-/* footer */
-footer{margin-top:56px;border-top:1px solid rgba(245,197,66,.35);padding:28px 0 90px;text-align:center;color:var(--muted);font-size:14px}
-footer .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
-/* floating mint button */
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:55;box-shadow:0 8px 30px rgba(0,0,0,.55);background:var(--gold);color:#231a00;border:1px solid var(--gold2)}
-.fab:hover{background:var(--gold2)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:56;background:var(--card2);border:1px solid var(--gold);color:var(--snow);border-radius:12px;padding:10px 16px;font-size:14px;display:none;max-width:92vw;text-align:center}
+.drawer .navhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.drawer .navhead b{font-family:var(--serif);font-weight:900;letter-spacing:.06em;font-size:19px}
+.navclose{background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:17px;width:44px;height:44px;cursor:pointer}
+.drawer a{color:var(--ink);text-decoration:none;font-weight:600;padding:13px 10px;border-radius:10px;min-height:44px;display:flex;align-items:center;border-bottom:1px dashed var(--line)}
+.drawer a:hover{background:var(--paper2)}
+.drawer a .no{font-family:var(--mono);font-size:11px;color:var(--ice);margin-right:12px}
+/* hero — editorial */
+.hero{position:relative;padding:44px 0 0;overflow:hidden;background:
+  radial-gradient(560px 320px at 88% -60px, var(--ice-soft) 0%, rgba(223,242,251,0) 70%),
+  radial-gradient(420px 260px at -80px 320px, var(--gold-soft) 0%, rgba(253,243,216,0) 70%), var(--paper)}
+.hero .kicker{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ice)}
+.hero .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(52px,13.5vw,148px);line-height:.94;letter-spacing:-.01em;margin:14px 0 0;color:var(--ink)}
+.hero h1 .thin{display:block;font-weight:400;font-style:italic;font-size:.42em;letter-spacing:0;color:var(--ink2);margin-top:.18em}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:8px;align-items:end}
+@media(min-width:820px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero-copy p.lede{font-size:clamp(16px,2.4vw,19px);color:var(--ink2);max-width:34em;margin:18px 0 22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-globe{position:relative;justify-self:center;width:min(88vw,460px)}
+.hero-globe .ring{border-radius:50%;padding:10px;border:1px solid var(--line);background:#fff;box-shadow:0 30px 70px -30px rgba(14,80,140,.35)}
+.hero-globe img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%}
+.hero-globe .seal{position:absolute;right:-6px;bottom:26px;background:var(--gold-soft);border:1px solid #ecd9a0;color:#7a5a06;font-weight:800;font-size:12px;letter-spacing:.08em;padding:9px 14px;border-radius:999px;transform:rotate(-4deg)}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink);margin-top:38px}
+@media(min-width:820px){.hero-stats{grid-template-columns:repeat(4,1fr)}}
+.hero-stats div{padding:16px 14px 18px;border-right:1px solid var(--line)}
+.hero-stats div:last-child{border-right:0}
+.hero-stats b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(24px,4.5vw,36px);line-height:1}
+.hero-stats span{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;padding:11px 0}
+.marquee .track{display:flex;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;color:var(--gold)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+/* chapters */
+section{padding:64px 0 8px}
+.chapter{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:30px}
+.chapter .no{font-family:var(--mono);font-size:13px;font-weight:600;color:#fff;background:var(--ice);border-radius:6px;padding:3px 9px}
+.chapter h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,6vw,52px);line-height:1.02;margin:0}
+.chapter h2 em{font-weight:400;font-style:italic;color:var(--ice)}
+.chapter .side{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-align:right;display:none}
+@media(min-width:640px){.chapter .side{display:block}}
+.lede2{font-size:17px;color:var(--ink2);max-width:44em;margin:0 0 8px}
+/* live status — snowfall tube */
+.status-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 18px 44px -28px rgba(14,80,140,.35)}
+.status-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px}
+.status-top .big{font-family:var(--serif);font-weight:900;font-size:clamp(40px,8vw,68px);line-height:1}
+.status-top .lbl{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.tube{position:relative;height:54px;border:2px solid var(--ink);border-radius:999px;background:linear-gradient(180deg,#fff,var(--paper2));overflow:hidden;margin:20px 0 12px}
+.tube .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#bfe6f7,#7cc7ec);transition:width 1s ease}
+.tube .fill::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1.6px,transparent 1.7px),radial-gradient(circle,#fff 1.1px,transparent 1.2px);background-size:26px 22px,17px 15px;background-position:0 0,8px 6px;animation:snowdrift 3.2s linear infinite}
+@keyframes snowdrift{to{background-position:26px 22px,25px 21px}}
+.tube .ticks{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 14px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.status-meta{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px;color:var(--ink2)}
+.status-meta b{color:var(--ink)}
+.note{font-size:13.5px;color:var(--muted)}
+/* five worlds — editorial rows */
+.world{display:grid;grid-template-columns:1fr;gap:18px;padding:34px 0;border-bottom:1px solid var(--line);align-items:center}
+@media(min-width:820px){.world{grid-template-columns:110px 300px 1fr;gap:34px}.world.flip .w-img{order:3}.world.flip .w-copy{order:2}}
+.w-index{font-family:var(--serif);font-weight:900;font-size:clamp(56px,10vw,96px);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--ice)}
+.world.legendary .w-index{-webkit-text-stroke:2px var(--gold)}
+.w-img{justify-self:center;width:min(72vw,300px)}
+.w-img .ring{border-radius:50%;padding:8px;border:1px solid var(--line);background:#fff;box-shadow:0 22px 50px -26px rgba(14,80,140,.4)}
+.w-img img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%}
+.w-tier{font-size:11.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--ice)}
+.world.legendary .w-tier{color:var(--gold)}
+.w-copy h3{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.5vw,46px);line-height:1.05;margin:6px 0 8px}
+.w-copy p{color:var(--ink2);margin:0 0 14px;max-width:36em}
+.w-facts{display:flex;flex-wrap:wrap;gap:8px}
+.w-facts span{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;color:var(--ink2)}
+.w-facts span b{color:var(--ink)}
+/* tables */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:2px solid var(--ink)}
+td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--ink2)}
+td:first-child{font-weight:700;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px}
+.addr{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+.tbd{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
-<div class="preview-banner">❄ <b>PREVIEW</b> — contracts not deployed yet. Mint opens <b>soon</b>. Nothing on this page mints yet.</div>
+<div class="preview-banner"><b>PREVIEW</b> · contracts not deployed yet · mint opens soon</div>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="#top">SNOWGLOBE<span>✦</span></a>
-    <a class="btn small" href="#mint" style="margin-left:auto">Mint</a>
-    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav" style="margin-left:8px">&#9776;</button>
+    <a class="logo" href="#top">SNOW<em>GLOBE</em></a>
+    <span class="head-tag">A winter, kept forever</span>
+    <span class="spacer"></span>
+    <a class="btn small" href="#mint">Mint</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </header>
 <div class="navback" id="navBack"></div>
-<nav class="drawer" id="mainNav" aria-label="Site menu">
-  <div class="navhead"><b>SNOWGLOBE ✦</b><button class="navclose" id="navClose" type="button" aria-label="Close menu">&#10005;</button></div>
-  <a href="#status">Live status</a>
-  <a href="#how">How it works</a>
-  <a href="#gallery">The shelf</a>
-  <a href="#rarity">Rarity</a>
-  <a href="#special">Special</a>
-  <a href="#mint">Mint</a>
-  <a href="#token">$GLOBE token</a>
-  <a href="#market">Marketplace</a>
-  <a href="#faq">FAQ</a>
-  <a href="#details" class="sub">Details &amp; contracts</a>
+<nav class="drawer" id="mainNav" aria-label="Sections">
+  <div class="navhead"><b>SNOWGLOBE</b><button class="navclose" id="navClose" type="button" aria-label="Close menu">✕</button></div>
+  <a href="#status"><span class="no">01</span>Live status</a>
+  <a href="#worlds"><span class="no">02</span>The five worlds</a>
+  <a href="#how"><span class="no">03</span>How it works</a>
+  <a href="#mint"><span class="no">04</span>Mint</a>
+  <a href="#token"><span class="no">05</span>$GLOBE token</a>
+  <a href="#market"><span class="no">06</span>Marketplace</a>
+  <a href="#faq"><span class="no">07</span>FAQ</a>
+  <a href="#details"><span class="no">08</span>Details &amp; contracts</a>
 </nav>
 
-<div id="top" class="hero">
-  <img class="hero-img" src="assets/hero.jpg" alt="SNOWGLOBE — a glass snow globe holding a tiny Christmas village">
-  <div class="shade"></div>
-  <div class="wrap copy">
-    <h1>SNOWGLOBE<span> ✦</span></h1>
-    <p class="tagline">A winter, kept forever.</p>
-    <p class="lede">A 2,222-piece snow-globe collection on BNB Chain. Every globe holds a tiny winter diorama — a village, a pine forest, a cozy cabin, an aurora night, and 68 golden globes at the end of the shelf. First mint is FREE for Binance Agent ID holders.</p>
-    <div class="pill-row">
-      <span class="pill"><b>2,222</b> supply</span>
-      <span class="pill"><b>#1 FREE</b> with Agent ID</span>
-      <span class="pill">Max <b>6 / wallet</b></span>
-      <span class="pill"><b>$GLOBE</b> bonus</span>
-      <span class="pill">Mint opens <b>soon</b></span>
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">BNB Chain · BEP-721 · Est. winter 2026</div>
+    <h1>SNOWGLOBE<span class="thin">a winter, kept forever.</span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="lede">2,222 snow-globe dioramas, minted in order — five winter worlds sealed in glass, from a lamplit village to a globe of solid gold. Your first globe is <b>free</b> with a Binance Agent ID.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#mint">Mint — first one free</a>
+          <a class="btn ghost" href="#worlds">See the five worlds</a>
+        </div>
+      </div>
+      <div class="hero-globe">
+        <div class="ring"><img src="assets/hero.jpg" alt="SNOWGLOBE Village diorama — cottages and a golden Christmas tree inside a glass snow globe"></div>
+        <div class="seal">FIRST MINT FREE ✦</div>
+      </div>
     </div>
-    <a class="btn" href="#mint">Mint with your agent ↓</a>
-    <a class="btn ghost" href="#gallery">See the shelf</a>
+    <div class="hero-stats">
+      <div><b>2,222</b><span>Globes, sequential</span></div>
+      <div><b>5</b><span>Winter worlds</span></div>
+      <div><b>FREE</b><span>Mint #1 · Agent ID</span></div>
+      <div><b>6</b><span>Max per wallet</span></div>
+    </div>
   </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
 </div>
+<style>
+/* how it works — editorial columns */
+.steps{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:28px 22px 30px 0;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.step{border-bottom:0;border-right:1px solid var(--line);padding-right:28px;margin-right:28px}.step:last-child{border-right:0;margin-right:0;padding-right:0}}
+.step .n{font-family:var(--serif);font-style:italic;font-weight:500;font-size:44px;color:var(--ice);line-height:1}
+.step h3{font-family:var(--serif);font-weight:900;font-size:24px;margin:12px 0 8px}
+.step p{color:var(--ink2);margin:0;font-size:15px}
+/* special — split block */
+.split{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;background:var(--gold-soft);border:1px solid #ecd9a0;border-radius:24px;padding:30px 26px}
+@media(min-width:820px){.split{grid-template-columns:280px 1fr;gap:40px;padding:40px}}
+.split .w-img{width:min(64vw,280px)}
+.split h3{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.08;margin:6px 0 10px}
+.split p{color:#5c4a12;margin:0 0 12px;max-width:40em}
+/* mint — paper ticket */
+.ticket-wrap{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
+@media(min-width:920px){.ticket-wrap{grid-template-columns:1fr 400px}}
+.ticket{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:30px 26px 26px;box-shadow:10px 10px 0 var(--ice-soft)}
+.ticket::before,.ticket::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);top:118px}
+.ticket::before{left:-15px}.ticket::after{right:-15px}
+.ticket .t-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:6px}
+.ticket .t-head b{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.04em}
+.ticket .t-head span{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.14em}
+.receipt{font-family:var(--mono);font-size:14.5px}
+.receipt .row{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.receipt .row .dots{flex:1;border-bottom:2px dotted #c3d5e8;transform:translateY(-4px)}
+.receipt .row .price{font-weight:600;color:var(--ink)}
+.receipt .row .free{color:var(--green);font-weight:700}
+.receipt .row .bonus{font-size:11.5px;color:var(--gold);font-weight:600}
+.receipt .total{display:flex;justify-content:space-between;padding:14px 0 2px;font-weight:700;color:var(--ink)}
+.perf{border-top:2px dashed #c3d5e8;margin:18px -26px 18px}
+.ticket h4{font-family:var(--serif);font-weight:900;font-size:19px;margin:0 0 6px}
+.ticket .note{margin:0 0 12px}
+.checkrow{display:flex;gap:8px;flex-wrap:wrap}
+.checkrow input{flex:1;min-width:200px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-family:var(--mono);font-size:13.5px;color:var(--ink);background:var(--paper)}
+.checkrow input:focus{outline:2px solid var(--ice);border-color:var(--ice)}
+.result{display:none;border-radius:12px;padding:13px 16px;font-size:14.5px;margin-top:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink2)}
+.result.ok{display:block;background:#e7f6ef;border-color:#b7e3cd;color:#075c3c}
+.result.no{display:block;background:#fdeceb;border-color:#f5c6c2;color:#8c1d18}
+.result.err{display:block;background:var(--gold-soft);border-color:#ecd9a0;color:#7a5a06}
+.prompt-box{font-family:var(--mono);font-size:13px;line-height:1.7;background:var(--ink);color:#dcebfb;border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word;margin:0 0 14px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.mint-side h3{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4.5vw,38px);line-height:1.12;margin:0 0 12px}
+.mint-side p{color:var(--ink2);margin:0 0 14px}
+.mint-side .fact{border-left:3px solid var(--ice);padding:4px 0 4px 16px;margin:18px 0;color:var(--ink2);font-size:15px}
+.mint-side .fact b{color:var(--ink)}
+/* token */
+.token-big{font-family:var(--serif);font-weight:900;font-size:clamp(64px,15vw,170px);line-height:.95;letter-spacing:-.01em}
+.token-big em{font-style:italic;font-weight:400;color:var(--gold)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink);margin-top:26px}
+@media(min-width:820px){.kv{grid-template-columns:repeat(3,1fr)}}
+.kv div{padding:16px 14px 18px;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.kv b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(20px,3.6vw,30px);letter-spacing:0;text-transform:none;color:var(--ink);margin-top:4px}
+/* market split */
+.market-split{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:820px){.market-split{grid-template-columns:1.2fr .8fr;gap:44px}}
+.big-figure{font-family:var(--serif);font-weight:900;font-size:clamp(72px,14vw,150px);line-height:.95;color:var(--ice)}
+.big-figure small{display:block;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.market-split p{color:var(--ink2);margin:0 0 14px;font-size:16.5px}
+/* faq */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:16px;padding:20px 4px;font-family:var(--serif);font-weight:600;font-size:clamp(18px,3.4vw,24px);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .q{font-family:var(--mono);font-size:12px;color:var(--ice);font-weight:600}
+summary .plus{margin-left:auto;font-family:var(--sans);font-weight:400;color:var(--ice);font-size:24px;line-height:1;transition:transform .25s}
+details[open ] summary .plus{transform:rotate(45deg)}
+details p{margin:0 4px 22px 44px;color:var(--ink2);max-width:46em}
+/* footer */
+footer{margin-top:90px;border-top:2px solid var(--ink);padding:44px 0 110px;background:#fff}
+.foot-word{font-family:var(--serif);font-weight:900;font-size:clamp(44px,11.5vw,132px);line-height:.95;letter-spacing:-.01em;color:var(--ink)}
+.foot-word em{font-style:italic;font-weight:400;color:var(--ice)}
+.foot-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 18px}
+footer .fine{font-size:13px;color:var(--muted);margin:6px 0}
+/* floating mint + toast */
+.fab{position:fixed;right:16px;bottom:16px;z-index:55;box-shadow:0 14px 34px -12px rgba(11,30,58,.5)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 20px;border-radius:999px;z-index:90;display:none;max-width:92vw;text-align:center;box-shadow:0 16px 40px -14px rgba(11,30,58,.55)}
+</style>
 
 <section id="status">
   <div class="wrap">
-    <div class="status-grid">
-      <div class="dome-card">
-        <div class="lbl">Live status</div>
-        <div class="dome" aria-hidden="true">
-          <div class="fill" id="snowFill"></div>
-          <span class="flake" style="left:12%;font-size:11px;animation-duration:5.2s">❄</span>
-          <span class="flake" style="left:28%;font-size:14px;animation-duration:7s;animation-delay:-2s">❄</span>
-          <span class="flake" style="left:46%;font-size:10px;animation-duration:4.4s;animation-delay:-1s">❄</span>
-          <span class="flake" style="left:63%;font-size:15px;animation-duration:8s;animation-delay:-3.4s">❄</span>
-          <span class="flake" style="left:79%;font-size:11px;animation-duration:5.8s;animation-delay:-.6s">❄</span>
-          <span class="flake" style="left:90%;font-size:9px;animation-duration:4.9s;animation-delay:-2.7s">❄</span>
-          <div class="count">
-            <div class="big" id="mintedBig">Preview</div>
-            <div class="note" id="mintedNote">Contracts not deployed yet — the dome fills with snow as globes mint, once the collection is live.</div>
-          </div>
-        </div>
-        <div class="dome-base"></div>
-        <div class="note" style="margin-top:12px"><b id="mintedText">0</b> / 2,222 minted · Paid: <b id="paidText">0</b></div>
-        <div class="row">
-          <div><b>2,222</b><span>supply</span></div>
-          <div><b>5</b><span>scenes</span></div>
-          <div><b>6</b><span>max / wallet</span></div>
-        </div>
-        <div class="note" style="margin-top:12px">Mint opens <b>soon</b> — first mint FREE with your Agent ID</div>
+    <div class="chapter"><span class="no">01</span><h2>The snowfall <em>so far</em></h2><span class="side">Live status</span></div>
+    <div class="status-card">
+      <div class="status-top">
+        <div class="big" id="mintedBig">0 / 2,222</div>
+        <div class="lbl">Globes minted<br>sequential IDs</div>
       </div>
-      <div class="card">
-        <h3>Why SNOWGLOBE?</h3>
-        <p>Shake a snow globe and winter falls again, exactly as you left it. SNOWGLOBE keeps that feeling on-chain: 2,222 sequential dioramas, Nº 001–2,222, minted in order along the shelf. No reveal, no random draw — what you mint is the next globe in line.</p>
-        <p>Paid mints earn <b style="color:var(--gold2)">120,000 $GLOBE</b> each (max 600,000 per wallet). The first mint of every wallet is free — but only for wallets holding a Binance Agent ID.</p>
-        <p class="note">No promises of returns. SNOWGLOBE is an art collectible, not an investment.</p>
+      <div class="tube" role="img" aria-label="Snowfall meter showing minted share of supply">
+        <div class="fill" id="snowFill"></div>
+        <div class="ticks"><span>#1</span><span>#1,111</span><span>#2,222</span></div>
       </div>
+      <div class="status-meta">
+        <span>Minted <b id="mintedText">0</b></span>
+        <span>Paid mints <b id="paidText">0</b></span>
+        <span>Next ID decides the world — no random draw, no reveal</span>
+      </div>
+      <p class="note" id="mintedNote" style="margin:12px 0 0">Preview — the counter goes live on-chain when the contracts deploy. Nothing here is a made-up number.</p>
     </div>
+  </div>
+</section>
+
+<section id="worlds">
+  <div class="wrap">
+    <div class="chapter"><span class="no">02</span><h2>The five <em>worlds</em></h2><span class="side">Gallery · Rarity</span></div>
+    <p class="lede2">Every globe is sealed in order. The ID you mint decides which world you keep — earlier IDs hold the village, the last 68 hold gold.</p>
+
+    <article class="world">
+      <div class="w-index">01</div>
+      <div class="w-img"><div class="ring"><img src="assets/hero.jpg" alt="Village — cottages and a golden Christmas tree in a snow globe" loading="lazy"></div></div>
+      <div class="w-copy">
+        <div class="w-tier">Common</div>
+        <h3>Village</h3>
+        <p>Lamplit cottages around a frozen pond, smoke curling from chimneys, one tall tree dressed in gold. The winter everyone remembers.</p>
+        <div class="w-facts"><span>IDs <b>1–1,111</b></span><span><b>1,111</b> globes</span><span><b>50.0%</b> of supply</span></div>
+      </div>
+    </article>
+
+    <article class="world flip">
+      <div class="w-index">02</div>
+      <div class="w-img"><div class="ring"><img src="assets/tier-pine-forest.jpg" alt="Pine Forest — a deer among snow-covered pines in a snow globe" loading="lazy"></div></div>
+      <div class="w-copy">
+        <div class="w-tier">Uncommon</div>
+        <h3>Pine Forest</h3>
+        <p>Deep teal pines under moonlight, and one quiet deer standing in fresh snow. The forest keeps its own counsel.</p>
+        <div class="w-facts"><span>IDs <b>1,112–1,666</b></span><span><b>555</b> globes</span><span><b>25.0%</b> of supply</span></div>
+      </div>
+    </article>
+
+    <article class="world">
+      <div class="w-index">03</div>
+      <div class="w-img"><div class="ring"><img src="assets/tier-cozy-cabin.jpg" alt="Cozy Cabin — a log cabin and snowman in a snow globe" loading="lazy"></div></div>
+      <div class="w-copy">
+        <div class="w-tier">Rare</div>
+        <h3>Cozy Cabin</h3>
+        <p>One log cabin, amber windows, a snowman in a red scarf keeping watch over the firewood. Warmth, bottled.</p>
+        <div class="w-facts"><span>IDs <b>1,667–1,999</b></span><span><b>333</b> globes</span><span><b>15.0%</b> of supply</span></div>
+      </div>
+    </article>
+
+    <article class="world flip">
+      <div class="w-index">04</div>
+      <div class="w-img"><div class="ring"><img src="assets/tier-aurora-night.jpg" alt="Aurora Night — aurora borealis over a frozen lake in a snow globe" loading="lazy"></div></div>
+      <div class="w-copy">
+        <div class="w-tier">Epic</div>
+        <h3>Aurora Night</h3>
+        <p>Green and violet ribbons of light over a frozen lake, one small cabin awake beneath them. The sky, doing its slow dance.</p>
+        <div class="w-facts"><span>IDs <b>2,000–2,154</b></span><span><b>155</b> globes</span><span><b>7.0%</b> of supply</span></div>
+      </div>
+    </article>
+
+    <article class="world legendary">
+      <div class="w-index">05</div>
+      <div class="w-img"><div class="ring"><img src="assets/tier-golden-globe.jpg" alt="Golden Globe — a radiant golden Christmas tree in a golden snow globe" loading="lazy"></div></div>
+      <div class="w-copy">
+        <div class="w-tier">Legendary</div>
+        <h3>Golden Globe</h3>
+        <p>The last world is cast in gold — tree, cottages, falling snow, all of it. Sixty-eight globes, and then the shelf is full.</p>
+        <div class="w-facts"><span>IDs <b>2,155–2,222</b></span><span><b>68</b> globes</span><span><b>3.1%</b> of supply</span></div>
+      </div>
+    </article>
+
+    <div class="table-scroll">
+      <table>
+        <tr><th>Tier</th><th>World</th><th>ID range</th><th>Globes</th><th>Share</th></tr>
+        <tr><td><span class="dot" style="background:#38b6e3"></span>Common</td><td>Village</td><td>1–1,111</td><td>1,111</td><td>50.0%</td></tr>
+        <tr><td><span class="dot" style="background:#14b8a6"></span>Uncommon</td><td>Pine Forest</td><td>1,112–1,666</td><td>555</td><td>25.0%</td></tr>
+        <tr><td><span class="dot" style="background:#f59e0b"></span>Rare</td><td>Cozy Cabin</td><td>1,667–1,999</td><td>333</td><td>15.0%</td></tr>
+        <tr><td><span class="dot" style="background:#8b5cf6"></span>Epic</td><td>Aurora Night</td><td>2,000–2,154</td><td>155</td><td>7.0%</td></tr>
+        <tr><td><span class="dot" style="background:#d4a017"></span>Legendary</td><td>Golden Globe</td><td>2,155–2,222</td><td>68</td><td>3.1%</td></tr>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">Sequential minting: the next ID is always known before you mint, so rarity is transparent — never a surprise, never a reveal.</p>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
-    <h2>How it works <span>✦</span></h2>
-    <p class="sub">No wallet button on this page — your AI agent mints for you.</p>
+    <div class="chapter"><span class="no">03</span><h2>How it <em>works</em></h2><span class="side">Agent-only mint</span></div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Hold an Agent ID</h3><p>Minting needs a Binance Agentic Wallet with a SPACE ID Agent ID. Check any address below in the mint panel — the page reads the registry directly, no wallet connection needed.</p></div>
-      <div class="step"><div class="n">2</div><h3>Copy the prompt</h3><p>Copy the agent prompt from the mint panel and paste it to your agent. It carries the collection, the price ladder and the contract address (once deployed).</p></div>
-      <div class="step"><div class="n">3</div><h3>Your agent mints</h3><p>Your agent sends the mint transaction from your Agentic Wallet. The first mint per wallet is free; mints #2–#6 follow the ladder. Paid mints accrue $GLOBE automatically.</p></div>
+      <div class="step"><div class="n">one</div><h3>Hold an Agent ID</h3><p>Minting runs through your Binance Agentic Wallet with a SPACE ID Agent ID. No wallet button on this page — your agent does the minting.</p></div>
+      <div class="step"><div class="n">two</div><h3>Send the prompt</h3><p>Copy the agent prompt from the mint ticket below and send it to your agent. It confirms the contract and exact price on-chain before sending.</p></div>
+      <div class="step"><div class="n">three</div><h3>Keep the winter</h3><p>The next sequential globe lands in your wallet. Paid mints also accrue 120,000 $GLOBE each, automatically.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="wrap">
-    <h2>The shelf <span>✦</span></h2>
-    <p class="sub">Five winter scenes on one shelf. Swipe along the globes.</p>
-    <div class="shelf">
-      <div class="globe-item"><div class="orb"><img src="assets/hero.jpg" alt="Common Village — a snow globe diorama of a Christmas village"></div><div class="stand"></div><div class="cap"><span class="tier-tag t-common">Common</span><b>Village</b><span>1,111 pieces · Nº 001–1,111</span></div></div>
-      <div class="globe-item"><div class="orb"><img src="assets/tier-pine-forest.jpg" alt="Uncommon Pine Forest — a snow globe diorama of a pine forest"></div><div class="stand"></div><div class="cap"><span class="tier-tag t-uncommon">Uncommon</span><b>Pine Forest</b><span>555 pieces · Nº 1,112–1,666</span></div></div>
-      <div class="globe-item"><div class="orb"><img src="assets/tier-cozy-cabin.jpg" alt="Rare Cozy Cabin — a snow globe diorama of a cozy cabin"></div><div class="stand"></div><div class="cap"><span class="tier-tag t-rare">Rare</span><b>Cozy Cabin</b><span>333 pieces · Nº 1,667–1,999</span></div></div>
-      <div class="globe-item"><div class="orb"><img src="assets/tier-aurora-night.jpg" alt="Epic Aurora Night — a snow globe diorama under the aurora"></div><div class="stand"></div><div class="cap"><span class="tier-tag t-epic">Epic</span><b>Aurora Night</b><span>155 pieces · Nº 2,000–2,154</span></div></div>
-      <div class="globe-item"><div class="orb"><img src="assets/tier-golden-globe.jpg" alt="Legendary Golden Globe — a radiant golden snow globe"></div><div class="stand"></div><div class="cap"><span class="tier-tag t-legend">Legendary</span><b>Golden Globe</b><span>68 pieces · Nº 2,155–2,222</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="rarity">
-  <div class="wrap">
-    <h2>Rarity <span>✦</span></h2>
-    <p class="sub">Sequential IDs, Nº 001–2,222. Your mint is the next number in line — no random draw, no reveal.</p>
-    <div class="card" style="padding:8px 16px;overflow-x:auto">
-      <table>
-        <tr><th>Tier</th><th>Scene</th><th class="num">IDs</th><th class="num">Count</th><th class="num">Share</th></tr>
-        <tr class="r-common"><td>Common</td><td>Village</td><td class="num">1 – 1,111</td><td class="num">1,111</td><td class="num">50.0%</td></tr>
-        <tr class="r-uncommon"><td>Uncommon</td><td>Pine Forest</td><td class="num">1,112 – 1,666</td><td class="num">555</td><td class="num">25.0%</td></tr>
-        <tr class="r-rare"><td>Rare</td><td>Cozy Cabin</td><td class="num">1,667 – 1,999</td><td class="num">333</td><td class="num">15.0%</td></tr>
-        <tr class="r-epic"><td>Epic</td><td>Aurora Night</td><td class="num">2,000 – 2,154</td><td class="num">155</td><td class="num">7.0%</td></tr>
-        <tr class="legend"><td>Legendary</td><td>Golden Globe</td><td class="num">2,155 – 2,222</td><td class="num">68</td><td class="num">3.1%</td></tr>
-        <tr><td><b>Total</b></td><td></td><td class="num"><b>1 – 2,222</b></td><td class="num"><b>2,222</b></td><td class="num"><b>100%</b></td></tr>
-      </table>
-    </div>
-    <p class="note" style="margin-top:10px">Rarity is fixed by token ID at mint time. Metadata is published for all 2,222 IDs before mint opens — nothing is hidden.</p>
   </div>
 </section>
 
 <section id="special">
   <div class="wrap">
-    <h2>Special <span>✦</span></h2>
-    <div class="card">
-      <h3>The Golden Globe — 68 pieces</h3>
-      <p>The last 68 mints of the collection (Nº 2,155–2,222) are the <b style="color:#ffd97a">Legendary Golden Globe</b>: a globe of pure golden light, the rarest scene on the shelf. Because IDs are sequential, the Golden Globes can only appear at the very end of the mint — the final stretch of the collection is the chase.</p>
-      <p>The hero of this page — the village globe — is the <b style="color:#ffd97a">Common Village</b> (Nº 001–1,111). It is the first scene on the shelf, and the one every collector starts with.</p>
-      <p class="note">No extra mystery mechanics: no burns, no fuses, no hidden mints. The special thing here is the ending.</p>
+    <div class="split">
+      <div class="w-img"><div class="ring"><img src="assets/tier-golden-globe.jpg" alt="Golden Globe, the legendary final world" loading="lazy"></div></div>
+      <div>
+        <div class="w-tier" style="color:var(--gold)">The mystery at the end of the shelf</div>
+        <h3>Sixty-eight globes of solid gold</h3>
+        <p>Nobody knows who will still be minting when the IDs cross into gold — that part is the mystery. What is known: exactly 68 Golden Globes exist, IDs 2,155–2,222, and the ladder price is the same for everyone. When #2,222 is gone, the collection is complete forever.</p>
+        <p style="margin:0"><b>IDs 2,155–2,222 · 68 globes · 3.1% of supply</b></p>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="mint">
   <div class="wrap">
-    <div class="mint-panel">
-      <h2 style="margin-bottom:4px">Mint <span>✦</span></h2>
-      <p class="sub">Agent-only mint. No wallet connect button — your agent mints from your Binance Agentic Wallet.</p>
-      <div class="price-rows">
-        <div class="price-row free"><b>FREE</b>Mint #1 · Agent ID required</div>
-        <div class="price-row"><b>0.0005 BNB</b>Mint #2</div>
-        <div class="price-row"><b>0.001 BNB</b>Mint #3</div>
-        <div class="price-row"><b>0.002 BNB</b>Mint #4</div>
-        <div class="price-row"><b>0.003 BNB</b>Mint #5</div>
-        <div class="price-row"><b>0.005 BNB</b>Mint #6 · max / wallet</div>
-      </div>
-      <p class="note">Max 6 mints per wallet (1 free + 5 paid = max 0.0115 BNB). Paid mints accrue <b>120,000 $GLOBE</b> each.</p>
-
-      <h3 style="color:#ffd97a;margin-top:20px">1 · Check an Agent ID</h3>
-      <p class="note">Paste any wallet address — the page checks the SPACE ID Agent ID registry on BNB Chain. No wallet connection needed.</p>
-      <div class="checker">
-        <input id="agentInput" type="text" placeholder="0x… wallet address" autocomplete="off" spellcheck="false">
-        <button class="btn small" id="checkBtn" type="button">Check</button>
-      </div>
-      <div class="result" id="checkResult"></div>
-
-      <h3 style="color:#ffd97a;margin-top:20px">2 · Copy the agent prompt</h3>
-      <p class="note">Send this to your agent. It mints from your Agentic Wallet and confirms the price on-chain before sending.</p>
-      <div class="prompt-box" id="agentPrompt">Mint a SNOWGLOBE NFT for me on BNB Chain.
+    <div class="chapter"><span class="no">04</span><h2>The mint <em>ticket</em></h2><span class="side">First globe free</span></div>
+    <div class="ticket-wrap">
+      <div class="ticket">
+        <div class="t-head"><b>SNOWGLOBE</b><span>ADMIT ONE WALLET · MAX 6</span></div>
+        <div class="receipt">
+          <div class="row"><span>Mint #1</span><span class="dots"></span><span class="price free">FREE</span></div>
+          <div class="row"><span>Mint #2</span><span class="dots"></span><span class="bonus">+120,000 $GLOBE</span><span class="price">0.0005 BNB</span></div>
+          <div class="row"><span>Mint #3</span><span class="dots"></span><span class="bonus">+120,000 $GLOBE</span><span class="price">0.001 BNB</span></div>
+          <div class="row"><span>Mint #4</span><span class="dots"></span><span class="bonus">+120,000 $GLOBE</span><span class="price">0.002 BNB</span></div>
+          <div class="row"><span>Mint #5</span><span class="dots"></span><span class="bonus">+120,000 $GLOBE</span><span class="price">0.003 BNB</span></div>
+          <div class="row"><span>Mint #6</span><span class="dots"></span><span class="bonus">+120,000 $GLOBE</span><span class="price">0.005 BNB</span></div>
+          <div class="total"><span>Full set of six</span><span>0.0115 BNB</span></div>
+        </div>
+        <div class="perf"></div>
+        <h4>1 · Check your Agent ID</h4>
+        <p class="note">Paste a wallet address — read straight from the SPACE ID registry, no connection needed.</p>
+        <div class="checkrow">
+          <input id="agentInput" type="text" placeholder="0x… wallet address" autocomplete="off" spellcheck="false">
+          <button class="btn small" id="checkBtn" type="button">Check</button>
+        </div>
+        <div class="result" id="checkResult"></div>
+        <div class="perf"></div>
+        <h4>2 · Copy the agent prompt</h4>
+        <p class="note">Send this to your agent. It mints from your Agentic Wallet and confirms the price on-chain before sending.</p>
+        <div class="prompt-box" id="agentPrompt">Mint a SNOWGLOBE NFT for me on BNB Chain.
 Collection: SNOWGLOBE — 2,222 supply, sequential IDs.
 Use my Binance Agentic Wallet (Agent ID required, EOA only).
 Price: mint #1 FREE, #2 0.0005 BNB, #3 0.001 BNB, #4 0.002 BNB, #5 0.003 BNB, #6 0.005 BNB. Max 6 per wallet.
 Paid mints accrue 120,000 $GLOBE each.
 NFT contract: TBD — check https://snowglobe-nft.vercel.app/ for the deployed address before minting.
 Confirm the contract address and the exact price on the page before sending the transaction.</div>
-      <button class="btn small" id="copyPromptBtn" type="button">Copy agent prompt</button>
-      <button class="btn ghost small" id="copyLinkBtn" type="button">Copy page link</button>
-
-      <h3 style="color:#ffd97a;margin-top:20px">3 · Mint</h3>
-      <button class="btn btn-block" id="mintBtn" type="button" disabled>Mint opens soon</button>
-      <p class="note" style="margin-top:8px">Status: <b id="mintStatus">Preview — contracts not deployed yet.</b></p>
+        <div class="btn-row">
+          <button class="btn small" id="copyPromptBtn" type="button">Copy agent prompt</button>
+          <button class="btn ghost small" id="copyLinkBtn" type="button">Copy page link</button>
+        </div>
+        <div class="perf"></div>
+        <h4>3 · Mint</h4>
+        <button class="btn" id="mintBtn" type="button" disabled style="width:100%">Mint opens soon</button>
+        <p class="note" style="margin:10px 0 0">Status: <b id="mintStatus">Preview — contracts not deployed yet.</b></p>
+      </div>
+      <div class="mint-side">
+        <h3>One ticket,<br><em style="font-weight:400;color:var(--ice)">six globes.</em></h3>
+        <p>The first globe costs nothing but gas. Each one after climbs a small step — and every paid mint carries a bonus of 120,000 $GLOBE, up to 600,000 per wallet.</p>
+        <div class="fact"><b>Agent ID required.</b> Every mint, free or paid, checks the SPACE ID Agent ID registry on-chain.</div>
+        <div class="fact"><b>Sequential, always.</b> You can see exactly which world the next ID belongs to before you mint.</div>
+        <div class="fact"><b>No wallet button.</b> By design — your AI agent mints from your Binance Agentic Wallet.</div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="token">
   <div class="wrap">
-    <h2>$GLOBE token <span>✦</span></h2>
-    <p class="sub">The bonus token of the collection. Paid mints accrue $GLOBE automatically — no separate claim step.</p>
+    <div class="chapter"><span class="no">05</span><h2>The bonus <em>token</em></h2><span class="side">Accrues on paid mints</span></div>
+    <div class="token-big">$GLOBE<em>.</em></div>
+    <p class="lede2" style="margin-top:14px">Paid mints accrue $GLOBE automatically — no separate claim step. The free first mint accrues 0.</p>
     <div class="kv">
-      <div>Total supply<b>1,000,000,000 $GLOBE</b></div>
+      <div>Total supply<b>1,000,000,000</b></div>
       <div>Bonus pool<b>540,000,000</b></div>
       <div>Treasury<b>460,000,000</b></div>
       <div>Per paid mint<b>120,000 $GLOBE</b></div>
       <div>Max per wallet<b>600,000 $GLOBE</b></div>
-      <div>Token contract<b class="tbd">TBD — deploys with the collection</b></div>
+      <div>Token contract<b class="tbd" style="font-size:17px">TBD — deploys with the collection</b></div>
     </div>
-    <p class="note" style="margin-top:10px">$GLOBE has no DEX pool and no price yet. It is a bonus token, not an investment. The bonus accrues only on paid mints; the free first mint accrues 0.</p>
+    <p class="note" style="margin-top:14px">$GLOBE has no DEX pool and no price yet. It is a bonus token, not an investment.</p>
   </div>
 </section>
 
 <section id="market">
   <div class="wrap">
-    <h2>Marketplace <span>✦</span></h2>
-    <div class="card">
-      <h3>Own escrow marketplace — 0% fee</h3>
-      <p>List a SNOWGLOBE and it moves into escrow; a buyer pays the exact listing price and the NFT goes straight to them. The seller keeps <b style="color:var(--gold2)">95%</b>, and <b style="color:var(--gold2)">5% royalty</b> goes to the collection owner. No platform fee, no floor price.</p>
-      <p class="note">Marketplace contract: <span class="tbd">TBD — deploys with the collection.</span> Listings open after the mint opens and the first globes exist.</p>
+    <div class="chapter"><span class="no">06</span><h2>The <em>marketplace</em></h2><span class="side">Own escrow · 0% fee</span></div>
+    <div class="market-split">
+      <div>
+        <p>SNOWGLOBE runs its own escrow marketplace. List a globe and it moves into escrow; a buyer pays the exact listing price and the NFT goes straight to them.</p>
+        <p>The seller keeps <b>95%</b>, and a <b>5% royalty</b> goes to the collection owner. No platform fee, no floor price — the shelf prices itself.</p>
+        <p class="note">Marketplace contract: <span class="tbd">TBD — deploys with the collection.</span> Listings open after the mint opens and the first globes exist.</p>
+      </div>
+      <div class="big-figure">0%<small>Platform fee, forever</small></div>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <h2>FAQ <span>✦</span></h2>
-    <details><summary>Is the first mint really free?</summary><p>Yes — mint #1 per wallet is free, but only for wallets holding a Binance Agent ID. You still pay the BNB network gas for the transaction. Mints #2–#6 follow the ladder (0.0005 → 0.005 BNB).</p></details>
-    <details><summary>Do I need to connect a wallet here?</summary><p>No. There is no wallet button on this page by design. Your AI agent mints from your Binance Agentic Wallet — copy the agent prompt above and send it to your agent.</p></details>
-    <details><summary>When does mint open?</summary><p>Soon. This page is a preview until the contracts deploy; the mint date will be announced here and on X.</p></details>
-    <details><summary>Which SNOWGLOBE will I get?</summary><p>The next sequential ID. IDs are minted in order (1, 2, 3, … 2,222), so the scene is decided by the ID range — no random draw, no reveal.</p></details>
-    <details><summary>How does the $GLOBE bonus work?</summary><p>Each paid mint accrues 120,000 $GLOBE to the minter automatically, up to 600,000 per wallet. The free first mint accrues 0. $GLOBE has no market price yet.</p></details>
-    <details><summary>What are the royalties?</summary><p>5% on every sale — on the collection contract (ERC-2981) and on the marketplace. The royalty receiver is the collection owner.</p></details>
+    <div class="chapter"><span class="no">07</span><h2>Questions, <em>answered</em></h2><span class="side">FAQ</span></div>
+    <details><summary><span class="q">Q1</span>Is the first mint really free?<span class="plus">+</span></summary><p>Yes — mint #1 per wallet is free, but only for wallets holding a Binance Agent ID. You still pay the BNB network gas for the transaction. Mints #2–#6 follow the ladder (0.0005 → 0.005 BNB).</p></details>
+    <details><summary><span class="q">Q2</span>Do I need to connect a wallet here?<span class="plus">+</span></summary><p>No. There is no wallet button on this page by design. Your AI agent mints from your Binance Agentic Wallet — copy the agent prompt above and send it to your agent.</p></details>
+    <details><summary><span class="q">Q3</span>When does mint open?<span class="plus">+</span></summary><p>Soon. This page is a preview until the contracts deploy; the mint date will be announced here and on X.</p></details>
+    <details><summary><span class="q">Q4</span>Which SNOWGLOBE will I get?<span class="plus">+</span></summary><p>The next sequential ID. IDs are minted in order (1, 2, 3, … 2,222), so the scene is decided by the ID range — no random draw, no reveal.</p></details>
+    <details><summary><span class="q">Q5</span>How does the $GLOBE bonus work?<span class="plus">+</span></summary><p>Each paid mint accrues 120,000 $GLOBE to the minter automatically, up to 600,000 per wallet. The free first mint accrues 0. $GLOBE has no market price yet.</p></details>
+    <details><summary><span class="q">Q6</span>What are the royalties?<span class="plus">+</span></summary><p>5% on every sale — on the collection contract (ERC-2981) and on the marketplace. The royalty receiver is the collection owner.</p></details>
   </div>
 </section>
 
 <section id="details">
   <div class="wrap">
-    <h2>Details &amp; contracts <span>✦</span></h2>
-    <div class="card" style="padding:8px 16px;overflow-x:auto">
+    <div class="chapter"><span class="no">08</span><h2>Details &amp; <em>contracts</em></h2><span class="side">The fine print</span></div>
+    <div class="table-scroll" style="margin-top:0">
       <table>
         <tr><th>Item</th><th>Value</th></tr>
         <tr><td>Chain</td><td>BNB Smart Chain (BEP-721)</td></tr>
@@ -416,20 +494,20 @@ Confirm the contract address and the exact price on the page before sending the 
         <tr><td>Metadata base</td><td class="addr">https://snowglobe-nft.vercel.app/metadata/</td></tr>
       </table>
     </div>
-    <p class="note" style="margin-top:10px">Contract addresses appear here only after deployment. Never trust an address for SNOWGLOBE that is not listed on this page.</p>
+    <p class="note" style="margin-top:12px">Contract addresses appear here only after deployment. Never trust an address for SNOWGLOBE that is not listed on this page.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div style="font-family:Georgia,serif;font-size:22px;color:var(--snow)">SNOWGLOBE <span style="color:var(--gold)">✦</span></div>
-    <p>A winter, kept forever. · © 2026 SNOWGLOBE · BNB Chain</p>
-    <div class="share-row">
+    <div class="foot-word">SNOW<em>GLOBE</em></div>
+    <div class="foot-row">
       <a class="btn ghost small" id="shareX" href="https://x.com/intent/tweet?text=SNOWGLOBE%20%E2%9C%A6%20A%20winter%2C%20kept%20forever.%202%2C222%20snow-globe%20dioramas%20on%20BNB%20Chain%20%E2%80%94%20first%20mint%20FREE%20with%20a%20Binance%20Agent%20ID.%20Mint%20opens%20soon.%20https%3A%2F%2Fsnowglobe-nft.vercel.app%2F" target="_blank" rel="noopener">Share on X</a>
       <a class="btn ghost small" href="https://x.com/Snowglobe_nft" target="_blank" rel="noopener">X: @Snowglobe_nft</a>
       <button class="btn ghost small" id="copyLinkBtn2" type="button">Copy page link</button>
     </div>
-    <p class="note">SNOWGLOBE is an art collectible. Nothing here is financial advice or a promise of returns.</p>
+    <p class="fine">A winter, kept forever. · © 2026 SNOWGLOBE · BNB Chain</p>
+    <p class="fine">SNOWGLOBE is an art collectible. Nothing here is financial advice or a promise of returns.</p>
   </div>
 </footer>
 

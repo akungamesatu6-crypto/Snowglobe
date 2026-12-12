@@ -72,8 +72,8 @@ async function refreshLiveStats() {
     $("mintedBig").textContent = total.toLocaleString("en-US") + " / 2,222";
     $("mintedText").textContent = total.toLocaleString("en-US");
     $("paidText").textContent = String(paid);
-    // Snow fill rises with the minted share of supply.
-    $("snowFill").style.height = Math.min(100, (total / CONFIG.MAX_SUPPLY) * 100) + "%";
+    // Snowfall tube fills with the minted share of supply.
+    $("snowFill").style.width = Math.min(100, (total / CONFIG.MAX_SUPPLY) * 100) + "%";
     $("mintedNote").textContent = "Live on-chain count, refreshed just now.";
     var btn = $("mintBtn");
     if (open && total < CONFIG.MAX_SUPPLY) {
@@ -154,6 +154,19 @@ document.addEventListener("DOMContentLoaded", function () {
     a.addEventListener("click", function () { setNav(false); });
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+
+
+  // ---- Marquee ticker (duplicated once for a seamless loop) ----
+  var track = $("marqueeTrack");
+  if (track) {
+    var items = ["2,222 globes", "First mint free", "BNB Chain", "Five winter worlds",
+                 "Agent ID required", "120,000 $GLOBE per paid mint", "A winter, kept forever"];
+    var html = "";
+    for (var r = 0; r < 2; r++) {
+      items.forEach(function (t) { html += "<span>" + t + " <i>✦</i></span>"; });
+    }
+    track.innerHTML = html;
+  }
 
   refreshLiveStats();
   setInterval(refreshLiveStats, 30000);
