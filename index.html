@@ -258,6 +258,69 @@ footer .fine{font-size:13px;color:var(--muted);margin:6px 0}
 /* floating mint + toast */
 .fab{position:fixed;right:16px;bottom:16px;z-index:55;box-shadow:0 14px 34px -12px rgba(11,30,58,.5)}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 20px;border-radius:999px;z-index:90;display:none;max-width:92vw;text-align:center;box-shadow:0 16px 40px -14px rgba(11,30,58,.55)}
+/* ===== mobile-first fixes (2026-12-12) ===== */
+body{font-size:16px}
+.preview-banner{position:static}
+header.site{top:0}
+section,.hero{scroll-margin-top:78px}
+.drawer{width:min(320px,85vw)}
+.fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.checkrow input{font-size:16px}
+.table-scroll{-webkit-overflow-scrolling:touch}
+.table-scroll.fit table{min-width:0}
+.hero-stats div:nth-child(2n){border-right:0}
+.hero-stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+@media(min-width:820px){
+  .hero-stats div:nth-child(2n){border-right:1px solid var(--line)}
+  .hero-stats div:last-child{border-right:0}
+  .hero-stats div:nth-child(-n+2){border-bottom:0}
+}
+@media(max-width:819px){
+  .world{position:relative;padding-top:26px}
+  .w-index{position:absolute;top:16px;left:0;z-index:2;font-size:64px;pointer-events:none}
+  .step{padding-right:0}
+}
+@media(max-width:640px){
+  section{padding:44px 0 4px}
+  .hero{padding-top:30px}
+  .hero .kicker{font-size:10.5px;letter-spacing:.16em;gap:10px}
+  .hero .kicker::after{min-width:24px}
+  .hero h1{font-size:clamp(46px,13.5vw,148px)}
+  .hero-copy p.lede{margin:16px 0 20px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .hero-globe{width:min(82vw,460px)}
+  .hero-globe .seal{right:0;bottom:16px;font-size:11px;padding:8px 12px}
+  .hero-stats{margin-top:30px}
+  .hero-stats div{padding:14px 10px 16px}
+  .hero-stats span{font-size:10.5px;letter-spacing:.1em}
+  .marquee span{font-size:13.5px;letter-spacing:.16em;padding:0 14px}
+  .chapter{gap:12px;margin-bottom:24px}
+  .chapter h2{font-size:28px}
+  .lede2{font-size:16px}
+  .status-card{padding:22px 18px}
+  .status-top .big{font-size:38px}
+  .split{padding:24px 20px}
+  .ticket{padding:24px 18px 22px;box-shadow:7px 7px 0 var(--ice-soft)}
+  .ticket .t-head{flex-direction:column;align-items:flex-start;gap:3px}
+  .perf{margin-left:-18px;margin-right:-18px}
+  .receipt{font-size:13px}
+  .receipt .row{gap:6px;flex-wrap:wrap}
+  .receipt .row>span:first-child,.receipt .price{white-space:nowrap}
+  .receipt .row .bonus{font-size:10.5px;white-space:nowrap}
+  .checkrow{flex-direction:column}
+  .checkrow input{min-width:0;width:100%}
+  .checkrow .btn{width:100%;min-height:48px}
+  .btn-row .btn{flex:1}
+  .prompt-box{font-size:12.5px;padding:15px}
+  table{font-size:13.5px;min-width:460px}
+  th{padding:12px 10px;letter-spacing:.1em}
+  td{padding:11px 10px}
+  .kv div{padding:14px 10px 16px}
+  .kv b{font-size:18px}
+  details p{margin-left:36px}
+  .foot-word{font-size:clamp(40px,11.5vw,132px)}
+}
 </style>
 
 <section id="status">
@@ -480,7 +543,7 @@ Confirm the contract address and the exact price on the page before sending the 
 <section id="details">
   <div class="wrap">
     <div class="chapter"><span class="no">08</span><h2>Details &amp; <em>contracts</em></h2><span class="side">The fine print</span></div>
-    <div class="table-scroll" style="margin-top:0">
+    <div class="table-scroll fit" style="margin-top:0">
       <table>
         <tr><th>Item</th><th>Value</th></tr>
         <tr><td>Chain</td><td>BNB Smart Chain (BEP-721)</td></tr>
