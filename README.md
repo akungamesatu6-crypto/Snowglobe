@@ -28,7 +28,7 @@ shelf gallery, snowfall status dome.
 | Interim deployer (paired wallet) | `0x05f63E20097c9360D9D68277b90b4a8A8cF8D7C1` |
 | Agent ID registry | `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F` |
 | Language | EN only |
-| X | @SnowglobeNFT (planned — account existence UNVERIFIED; page carries handle + link only) |
+| X | @Snowglobe_nft (https://x.com/Snowglobe_nft — created by user 2026-12-12) |
 | Mint page | `index.html` (mobile-first, dark midnight-blue, agent-only mint, no wallet button) |
 | Metadata | `metadata/1` … `metadata/2222` (extensionless, `tokenURI = baseURI + id`) |
 | Metadata base | `https://snowglobe-nft.vercel.app/metadata/` |
@@ -91,8 +91,8 @@ splits, token cap/burn/minter replacement.
    the wiring sequence; verify on-chain (mintOpen, owners, minter).
 4. Fill the three deployed addresses into `app.js` (`CONFIG`) and the
    page's Details section; flip banner to LIVE; push; verify live page.
-5. Create the X account @SnowglobeNFT (planned, unverified) and post the
-   launch promo.
+5. X account @Snowglobe_nft created by user 2026-12-12; post the launch
+   promo after deploy.
 6. Set the mint-open baseline for the paid-mint watch at open (paid = 0).
 
 ## Numbers checked against the spec
