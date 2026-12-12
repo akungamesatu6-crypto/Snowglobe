@@ -90,7 +90,7 @@ async function refreshLiveStats() {
     }
   } catch (e) {
     // Never present a failed read as a verified zero.
-    $("mintedNote").textContent = "Live read failed (network). Showing last planned values — retrying automatically.";
+    $("mintedNote").textContent = "Live read failed (network) — retrying automatically.";
   }
 }
 
