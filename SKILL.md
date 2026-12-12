@@ -2,7 +2,7 @@
 
 Mint SNOWGLOBE snow-globe diorama NFTs on BNB Chain with a Binance
 Agentic Wallet.
-Collection page: https://snowglobe-nft.vercel.app/ (preview until contracts deploy).
+Collection page: https://snowglobe-nft.vercel.app/ (LIVE — mint OPEN).
 
 ## Collection
 
@@ -10,7 +10,7 @@ Collection page: https://snowglobe-nft.vercel.app/ (preview until contracts depl
 - Tiers by ID: Common Village 1–1,111 · Uncommon Pine Forest 1,112–1,666 ·
   Rare Cozy Cabin 1,667–1,999 · Epic Aurora Night 2,000–2,154 ·
   Legendary Golden Globe 2,155–2,222.
-- Mint opens 12 Dec 2026, 13:00 UTC (scheduled). No reveal — IDs mint in order.
+- Mint OPEN since 12 Dec 2026, 13:00 UTC. No reveal — IDs mint in order.
 
 ## Price ladder (per wallet)
 
@@ -36,11 +36,11 @@ to verify. Batch `mint(qty)` prices and accrues each step in order;
 - Caller must be an EOA (`msg.sender == tx.origin`) — contract callers revert.
 - Mint must be open (`mintOpen == true`).
 
-## Contracts (TBD until deployment — check the page for live addresses)
+## Contracts (BNB Chain, deployed 12 Dec 2026)
 
-- $GLOBE token: TBD
-- SNOWGLOBE NFT: TBD
-- Marketplace (escrow, 0% fee, 5% royalty): TBD
+- $GLOBE token: 0xEdE3f5F6DEea36E506795870Ac41a05Ac9f4a378
+- SNOWGLOBE NFT: 0x273e9Bef652902b68f27DE28744E45B7625330b4
+- Marketplace (escrow, 0% fee, 5% royalty): 0xF8D8f357FFeC0745152c2D9D9A9782615412FF43
 
 ## How to mint (agent)
 

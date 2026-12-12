@@ -1,14 +1,13 @@
 // SNOWGLOBE mint page — app.js
-// Preview build: contract addresses are null until deployment. When the
-// contracts deploy, fill NFT_ADDRESS / TOKEN_ADDRESS / MARKET_ADDRESS and
-// the live counter, snow fill and mint button activate. Nothing here
+// Live build: contracts deployed 12 Dec 2026, mint OPEN. The live
+// counter, snow fill and mint button read the chain. Nothing here
 // invents a count.
 "use strict";
 
 var CONFIG = {
-  NFT_ADDRESS: null, // TBD — fills in at deploy
-  TOKEN_ADDRESS: null, // TBD — fills in at deploy
-  MARKET_ADDRESS: null, // TBD — fills in at deploy
+  NFT_ADDRESS: "0x273e9Bef652902b68f27DE28744E45B7625330b4",
+  TOKEN_ADDRESS: "0xEdE3f5F6DEea36E506795870Ac41a05Ac9f4a378",
+  MARKET_ADDRESS: "0xF8D8f357FFeC0745152c2D9D9A9782615412FF43",
   REGISTRY: "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F", // SPACE ID Agent ID registry
   MAX_SUPPLY: 2222,
   RPCS: [
@@ -86,7 +85,7 @@ async function refreshLiveStats() {
       $("mintStatus").textContent = "Sold out — 2,222 / 2,222 minted.";
     } else {
       btn.disabled = true;
-      btn.textContent = "Mint opens 12 Dec · 13:00 UTC";
+      btn.textContent = "Mint not open";
       $("mintStatus").textContent = "Mint not open yet.";
     }
   } catch (e) {
@@ -183,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $("copyLinkBtn2").addEventListener("click", copyPageLink);
   $("mintBtn").addEventListener("click", function () {
     if (!CONFIG.NFT_ADDRESS) {
-      toast("Preview — mint opens 12 Dec, 13:00 UTC.");
+      toast("Mint is live — copy the agent prompt to mint.");
     } else {
       copyText($("agentPrompt").textContent, "Agent prompt copied — paste it to your agent to mint.");
     }
