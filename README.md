@@ -20,7 +20,7 @@ shelf gallery, snowfall status dome.
 | Tiers | Common Village 1–1,111 (1,111) · Uncommon Pine Forest 1,112–1,666 (555) · Rare Cozy Cabin 1,667–1,999 (333) · Epic Aurora Night 2,000–2,154 (155) · Legendary Golden Globe 2,155–2,222 (68) |
 | Price ladder | #1 FREE (Agent ID) · #2 0.0005 · #3 0.001 · #4 0.002 · #5 0.003 · #6 0.005 BNB · max 6/wallet (max 0.0115 BNB) |
 | Gates | SPACE ID Agent ID registry + EOA-only (`msg.sender == tx.origin`) |
-| $GLOBE bonus | 120,000 per paid mint · max 600,000/wallet · free mint accrues 0 |
+| $GLOBE bonus | Per-step ladder on EVERY mint (free included): #1 10,000 · #2 50,000 · #3 90,000 · #4 120,000 · #5 150,000 · #6 180,000 · max 600,000/wallet |
 | $GLOBE supply | 1,000,000,000 (540M pool / 460M treasury) |
 | Royalty | 5% (ERC-2981 on NFT, 5% on marketplace sales; seller keeps 95%) |
 | Marketplace | Own escrow, 0% platform fee |
@@ -65,19 +65,25 @@ Wiring (in order, do not skip):
 Predicted addresses (CREATE2, salt 0, real split owners — computed
 2026-12-12 by `scripts/predict_deploy.js`, local simulation only):
 - `SnowglobeToken`: `0xEdE3f5F6DEea36E506795870Ac41a05Ac9f4a378`
-- `SnowglobeNFT`: `0xB953d21339cb67d9c829c0A5009006BAF018E248`
-- `SnowglobeMarketplace`: `0x821EF785Ed80B1A2c08fC25914d1b2E8b65eB071`
+- `SnowglobeNFT`: `0x273e9Bef652902b68f27DE28744E45B7625330b4`
+- `SnowglobeMarketplace`: `0xF8D8f357FFeC0745152c2D9D9A9782615412FF43`
+
+Counting note: with the per-step bonus ladder, accrued $GLOBE no longer
+divides evenly into a paid-mint count (the free mint accrues 10,000 too).
+Read the paid count directly from the NFT's `paidMinted()` — never derive
+it from token accrual.
 
 Deploy cost estimate (local simulation, 0.05 gwei):
-- **Token + NFT + Marketplace: 3,809,182 gas ≈ 0.00019046 BNB**
+- **Token + NFT + Marketplace: 3,953,242 gas ≈ 0.00019766 BNB**
   (plus ~4 wiring calls).
 - Gas at real deploy time depends on the live gas price.
 
 ## Tests
 
-`cd contracts && npx hardhat test` — **19/19 passing** (2026-12-12).
+`cd contracts && npx hardhat test` — **21/21 passing** (2026-12-12).
 Covers: ladder prices + limits, gates (Agent ID + EOA), royalty 5%,
-baseURI/tokenURI, bonus accrual 120,000/paid mint, marketplace escrow
+baseURI/tokenURI, per-step bonus ladder accrual (10,000→180,000, batch
+mint included), marketplace escrow
 splits, token cap/burn/minter replacement.
 
 ## What remains before mint can open
@@ -98,7 +104,8 @@ splits, token cap/burn/minter replacement.
 ## Numbers checked against the spec
 
 - Supply 2,222, ladder prices (#1 FREE, then 0.0005/0.001/0.002/0.003/
-  0.005 BNB), bonus 120,000, cap 600,000, royalty 5%, max 6/wallet,
+  0.005 BNB), bonus ladder 10,000/50,000/90,000/120,000/150,000/180,000
+  per step, cap 600,000, royalty 5%, max 6/wallet,
   token 1B (540M pool / 460M treasury): verified in contracts (constructor
   args via `predict_deploy.js`), tests, page, metadata and docs.
 - Names/symbols: `SNOWGLOBE`/`GLOBE` for both NFT and token (contracts,

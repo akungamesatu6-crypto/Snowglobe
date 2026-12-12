@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var track = $("marqueeTrack");
   if (track) {
     var items = ["2,222 globes", "First mint free", "BNB Chain", "Five winter worlds",
-                 "Agent ID required", "120,000 $GLOBE per paid mint", "A winter, kept forever"];
+                 "Agent ID required", "Bonus up to 180,000 $GLOBE per mint", "A winter, kept forever"];
     var html = "";
     for (var r = 0; r < 2; r++) {
       items.forEach(function (t) { html += "<span>" + t + " <i>✦</i></span>"; });

@@ -7,8 +7,11 @@
 // Agent ID gate: the SPACE ID registry (constructor parameter — NOT
 // hardcoded, so tests can pass a mock) must show balanceOf(caller) > 0.
 // EOA-only gate: msg.sender == tx.origin (same pattern as the Docket desk).
-// On each PAID mint the contract calls token.accrue(minter, bonusPerPaidMint)
-// (default 120,000 tokens); the FREE mint accrues freeBonus (default 0).
+// Bonus ladder by the wallet's mint step (accrued on EVERY mint, free
+// included, via token.accrue): #1 = 10,000, #2 = 50,000, #3 = 90,000,
+// #4 = 120,000, #5 = 150,000, #6 = 180,000 $GLOBE. A full six-mint
+// wallet accrues exactly 600,000 — the token's per-wallet cap.
+// Batch mint(uint256 qty) prices and accrues each step in order.
 // The NFT contract must be set as the token minter post-deploy:
 //   token.setMinter(nftAddress)  — see predictions.md wiring order.
 //   *** NEVER call token.setMinter again afterwards *** — it REPLACES the
@@ -48,8 +51,12 @@ contract SnowglobeNFT is ERC721, ERC2981, Ownable {
     uint256 public constant PRICE_5 = 0.003 ether;
     uint256 public constant PRICE_6 = 0.005 ether;
 
-    uint256 public bonusPerPaidMint = 120_000 ether;
-    uint256 public freeBonus;
+    uint256 public constant BONUS_1 = 10_000 ether;
+    uint256 public constant BONUS_2 = 50_000 ether;
+    uint256 public constant BONUS_3 = 90_000 ether;
+    uint256 public constant BONUS_4 = 120_000 ether;
+    uint256 public constant BONUS_5 = 150_000 ether;
+    uint256 public constant BONUS_6 = 180_000 ether;
 
     address public royaltyReceiver;
     string private _baseTokenURI;
@@ -67,11 +74,12 @@ contract SnowglobeNFT is ERC721, ERC2981, Ownable {
     error OverLimit();
     error SoldOut();
     error WrongValue(uint256 expected);
+    error InvalidStep();
+    error InvalidQuantity();
 
     event Minted(uint256 indexed tokenId, address indexed minter, uint256 price, bool freeMint);
     event MintOpenSet(bool open);
     event BaseURISet(string baseURI);
-    event BonusSet(uint256 bonusPerPaidMint, uint256 freeBonus);
     event RoyaltyReceiverSet(address indexed royaltyReceiver);
 
     constructor(
@@ -92,53 +100,98 @@ contract SnowglobeNFT is ERC721, ERC2981, Ownable {
         _setDefaultRoyalty(royaltyReceiver_, 500); // 5%
     }
 
+    /// @notice Price of a wallet's mint step (1..6). Step 1 is FREE.
+    function _priceAtStep(uint256 step) internal pure returns (uint256) {
+        if (step == 1) return 0;
+        if (step == 2) return PRICE_2;
+        if (step == 3) return PRICE_3;
+        if (step == 4) return PRICE_4;
+        if (step == 5) return PRICE_5;
+        if (step == 6) return PRICE_6;
+        revert InvalidStep();
+    }
+
+    /// @notice $GLOBE bonus accrued for a wallet's mint step (1..6).
+    /// Every mint accrues, including the FREE first mint. The six steps
+    /// sum to exactly 600,000 — the token's per-wallet accrued cap.
+    function bonusForStep(uint256 step) public pure returns (uint256) {
+        if (step == 1) return BONUS_1;
+        if (step == 2) return BONUS_2;
+        if (step == 3) return BONUS_3;
+        if (step == 4) return BONUS_4;
+        if (step == 5) return BONUS_5;
+        if (step == 6) return BONUS_6;
+        revert InvalidStep();
+    }
+
     function priceFor(address wallet) public view returns (uint256) {
         uint256 minted = mintedOf[wallet];
         if (minted >= MAX_PER_WALLET) revert OverLimit();
-        if (minted == 0) return 0;
-        if (minted == 1) return PRICE_2;
-        if (minted == 2) return PRICE_3;
-        if (minted == 3) return PRICE_4;
-        if (minted == 4) return PRICE_5;
-        return PRICE_6;
+        return _priceAtStep(minted + 1);
+    }
+
+    /// @notice Total price for minting `qty` more globes from this wallet,
+    /// summing each ladder step in order.
+    function priceFor(address wallet, uint256 qty) public view returns (uint256 total) {
+        if (qty == 0) revert InvalidQuantity();
+        if (qty > MAX_PER_WALLET) revert OverLimit();
+        uint256 minted = mintedOf[wallet];
+        if (minted + qty > MAX_PER_WALLET) revert OverLimit();
+        for (uint256 i = 1; i <= qty; i++) {
+            total += _priceAtStep(minted + i);
+        }
     }
 
     function mint() external payable returns (uint256) {
+        return _mintBatch(1);
+    }
+
+    /// @notice Batch mint: mints `qty` globes in one transaction, pricing
+    /// and accruing the bonus for each ladder step in order. Returns the
+    /// first token ID minted.
+    function mint(uint256 qty) external payable returns (uint256) {
+        return _mintBatch(qty);
+    }
+
+    function _mintBatch(uint256 qty) internal returns (uint256 firstTokenId) {
         if (!mintOpen) revert MintClosed();
         if (msg.sender != tx.origin) revert NotEOA();
         if (REGISTRY.balanceOf(msg.sender) == 0) revert NotAgent();
-        if (totalMinted >= MAX_SUPPLY) revert SoldOut();
-        uint256 price = priceFor(msg.sender);
-        if (msg.value != price) revert WrongValue(price);
+        if (qty == 0) revert InvalidQuantity();
+        if (qty > MAX_PER_WALLET) revert OverLimit();
+        if (totalMinted + qty > MAX_SUPPLY) revert SoldOut();
+        uint256 totalPrice = priceFor(msg.sender, qty);
+        if (msg.value != totalPrice) revert WrongValue(totalPrice);
 
-        uint256 tokenId = nextId++;
-        totalMinted++;
-        mintedOf[msg.sender]++;
+        firstTokenId = nextId;
+        for (uint256 i = 0; i < qty; i++) {
+            uint256 step = mintedOf[msg.sender] + 1;
+            uint256 price = _priceAtStep(step);
+            uint256 tokenId = nextId++;
+            totalMinted++;
+            mintedOf[msg.sender]++;
 
-        bool isFree = price == 0;
-        if (isFree) {
-            freeMinted++;
-        } else {
-            paidMinted++;
+            bool isFree = price == 0;
+            if (isFree) {
+                freeMinted++;
+            } else {
+                paidMinted++;
+            }
+
+            _safeMint(msg.sender, tokenId);
+
+            // Bonus accrual: every step accrues its ladder bonus, free
+            // mint included. The NFT must be the token minter or this
+            // call reverts and the whole mint reverts.
+            TOKEN.accrue(msg.sender, bonusForStep(step));
+
+            emit Minted(tokenId, msg.sender, price, isFree);
         }
 
-        _safeMint(msg.sender, tokenId);
-
-        // Bonus accrual: paid mints accrue bonusPerPaidMint, free mint
-        // accrues freeBonus (default 0 — no call). The NFT must be the
-        // token minter or this call reverts and the whole mint reverts.
-        uint256 bonus = isFree ? freeBonus : bonusPerPaidMint;
-        if (bonus > 0) {
-            TOKEN.accrue(msg.sender, bonus);
-        }
-
-        if (price > 0) {
-            (bool ok, ) = owner().call{value: price}("");
+        if (totalPrice > 0) {
+            (bool ok, ) = owner().call{value: totalPrice}("");
             require(ok, "revenue forward failed");
         }
-
-        emit Minted(tokenId, msg.sender, price, isFree);
-        return tokenId;
     }
 
     function setMintOpen(bool open_) external onlyOwner {
@@ -149,12 +202,6 @@ contract SnowglobeNFT is ERC721, ERC2981, Ownable {
     function setBaseURI(string calldata baseURI_) external onlyOwner {
         _baseTokenURI = baseURI_;
         emit BaseURISet(baseURI_);
-    }
-
-    function setBonus(uint256 bonusPerPaidMint_, uint256 freeBonus_) external onlyOwner {
-        bonusPerPaidMint = bonusPerPaidMint_;
-        freeBonus = freeBonus_;
-        emit BonusSet(bonusPerPaidMint_, freeBonus_);
     }
 
     /// @notice Royalty receiver is changeable by the owner in this

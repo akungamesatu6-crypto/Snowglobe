@@ -14,17 +14,20 @@ Collection page: https://snowglobe-nft.vercel.app/ (preview until contracts depl
 
 ## Price ladder (per wallet)
 
-| Mint # | Price |
-|---|---|
-| #1 | FREE (Agent ID required) |
-| #2 | 0.0005 BNB |
-| #3 | 0.001 BNB |
-| #4 | 0.002 BNB |
-| #5 | 0.003 BNB |
-| #6 | 0.005 BNB |
+| Mint # | Price | $GLOBE bonus |
+|---|---|---|
+| #1 | FREE (Agent ID required) | 10,000 |
+| #2 | 0.0005 BNB | 50,000 |
+| #3 | 0.001 BNB | 90,000 |
+| #4 | 0.002 BNB | 120,000 |
+| #5 | 0.003 BNB | 150,000 |
+| #6 | 0.005 BNB | 180,000 |
 
-Max 6 mints per wallet (max 0.0115 BNB). Paid mints accrue 120,000 $GLOBE
-each (max 600,000/wallet); the free mint accrues 0.
+Max 6 mints per wallet (max 0.0115 BNB). EVERY mint accrues its step's
+$GLOBE bonus automatically, free mint included — 600,000 total for a full
+six-mint wallet (the per-wallet cap). Read `bonusForStep(step)` on-chain
+to verify. Batch `mint(qty)` prices and accrues each step in order;
+`priceFor(wallet, qty)` returns the batch total.
 
 ## Gates
 
@@ -46,7 +49,8 @@ each (max 600,000/wallet); the free mint accrues 0.
    contract — never guess the price.
 3. Call `mint()` with exactly that value in BNB. Confirm the address and
    price with the user before sending.
-4. Report the token ID minted. Paid mints accrue $GLOBE automatically.
+4. Report the token ID minted. Every mint accrues its step's $GLOBE
+   bonus automatically (10,000 on the free first mint, up to 180,000).
 
 ## Marketplace
 
