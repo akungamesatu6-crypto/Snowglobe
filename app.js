@@ -177,6 +177,9 @@ document.addEventListener("DOMContentLoaded", function () {
   $("copyPromptBtn").addEventListener("click", function () {
     copyText($("agentPrompt").textContent, "Agent prompt copied.");
   });
+  $("copySkillBtn").addEventListener("click", function () {
+    copyText($("skillUrl").textContent, "Agent skill link copied.");
+  });
   function copyPageLink() { copyText(window.location.href, "Page link copied."); }
   $("copyLinkBtn").addEventListener("click", copyPageLink);
   $("copyLinkBtn2").addEventListener("click", copyPageLink);
